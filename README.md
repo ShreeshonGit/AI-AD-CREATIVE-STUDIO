@@ -46,7 +46,7 @@ Writing ad copy for different audiences means a lot of back and forth, and a rej
 ```bash
 # Clone the repo
 git clone https://github.com/ShreeshonGit/[AI-AD-CREATIVE-STUDIO].git
-cd [REPO-NAME]
+cd [AI-AD-CREATIVE-STUDIO]
 
 # Create and activate a virtual environment
 python -m venv venv
