@@ -1,133 +1,99 @@
-# AI Ad Creative Studio Pro 🚀
+<div align="center">
 
-A premium SaaS-grade AI marketing platform designed to synthesize high-converting ad copy, hooks, primary texts, CTAs, video screenplays, and policy compliance reports. The system targets specific platforms (like Meta Ads) using the Google Gemini API (via LangChain), supports dynamic target audience ad set segmentation, and saves campaign records to Supabase Cloud PostgreSQL.
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:6a1b9a,50:ab47bc,100:6a1b9a&height=220&section=header&text=AI%20Ad%20Creative%20Studio&fontSize=60&fontColor=FFFFFF&fontAlignY=38&desc=Generate%2C%20validate%20and%20refine%20ad%20campaigns&descAlignY=60&descColor=ffffff&descSize=20" width="100%"/>
 
----
+*A generative AI tool that turns a campaign brief into ad copy, video scripts and audience targeting, then checks it against Meta's ad policies before you publish.*
 
-## 🎨 Key Features
+<p>
+  <a href="https://fastapi.tiangolo.com/"><img src="https://img.shields.io/badge/FastAPI-005571?style=for-the-badge&logo=fastapi" alt="FastAPI" /></a>
+  <a href="https://streamlit.io/"><img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" /></a>
+  <a href="https://ai.google.dev/"><img src="https://img.shields.io/badge/Gemini%20API-4285F4?style=for-the-badge&logo=google&logoColor=white" alt="Gemini" /></a>
+  <a href="https://www.langchain.com/"><img src="https://img.shields.io/badge/LangChain-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangChain" /></a>
+  <a href="https://supabase.com/"><img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" /></a>
+  <a href="https://www.docker.com/"><img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" /></a>
+</p>
 
-* **SaaS-Grade Dashboard**: Two-column layout with input configurations on the left and beautifully formatted campaign outputs on the right.
-* **Dual Theme Engine**: Complete UI personalization supporting a rich glassmorphism **Dark Theme** and an elevated paper-style **Light Theme**.
-* **Meta Ad Sets**: Option to auto-generate or manually configure location, age, and interest groups for distinct target audience variations.
-* **Asset Outputs**: Generates tailored hook variation cards, aligned headlines, primary copies (body copy), Call to Action configurations, and comprehensive video script framing boards.
-* **Compliance screening**: Filters copies through custom Meta ad policy compliance parameters (Safe / Warning / High Risk) with actionable suggestions for safer rewrites.
-* **Campaign History**: Interactive cards in the sidebar displaying past campaigns stored on Supabase Cloud, enabling instant loading or deletion.
-* **Multi-Format Exports**: Immediately download campaigns as raw **TXT**, formatted **Markdown**, or print-ready **PDF** documents.
-
----
-
-## 🛠️ Technology Stack
-
-* **Frontend**: Streamlit, custom CSS, HTML, vanilla JavaScript clipboard integrations.
-* **Backend**: FastAPI, Uvicorn, Pydantic data validation.
-* **AI Engine**: Google Gemini API via LangChain.
-* **Database / ORM**: Supabase PostgreSQL (Production) / SQLite (Local Fallback), SQLAlchemy.
-* **Deployment**: Docker, Docker Compose.
+</div>
 
 ---
 
-## 📁 Project Structure
+### 💡 Why I Built This
+Writing ad copy for different audiences means a lot of back and forth, and a rejected ad wastes time. I wanted one place to generate the content, choose the audience, and catch policy problems early. I first built this during my internship at Grimbell Business Solutions.
+
+---
+
+### 🚀 Key Features
+
+*   **✍️ Ad Copy Generation**: Produces hooks, headlines, body copy and CTAs from a campaign brief.
+*   **🎬 Video Scripts**: Creates short video scripts that match the campaign.
+*   **🎯 Audience Targeting**: Builds demographic and interest-based targeting profiles automatically.
+*   **🛡️ Meta Policy Check**: Flags risky wording in the copy and suggests safer rewrites.
+*   **🐳 Containerised**: Runs the same everywhere with Docker.
+
+---
+
+### 🛠️ Architecture
+
+1.  **Frontend (Streamlit)**: Takes the campaign brief and shows the results.
+2.  **Backend (FastAPI)**: Handles requests and coordinates the workflow.
+3.  **AI Layer (Gemini + LangChain)**: Generates the copy and runs the policy analysis.
+4.  **Storage (Supabase)**: Saves campaigns and outputs.
+
+---
+
+### 📦 Getting Started
+
+```bash
+# Clone the repo
+git clone https://github.com/ShreeshonGit/[REPO-NAME].git
+cd [REPO-NAME]
+
+# Create and activate a virtual environment
+python -m venv venv
+source venv/bin/activate  # venv\Scripts\activate on Windows
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Add your keys to a .env file
+GOOGLE_API_KEY=your_gemini_api_key_here
+SUPABASE_URL=your_supabase_url
+SUPABASE_KEY=your_supabase_key
+
+# Run the backend
+uvicorn [main]:app --reload
+
+# Run the UI (new terminal)
+streamlit run [app.py]
+```
+
+**With Docker:**
+```bash
+docker build -t ad-creative-studio .
+docker run -p 8501:8501 --env-file .env ad-creative-studio
+```
+
+---
+
+### 📂 Project Structure
 
 ```text
-AI_AD_CREATIVE_STUDIO/
-├── backend/
-│   ├── database/               # SQLAlchemy DB connection setup & models
-│   │   ├── crud.py             # Database CRUD helper queries
-│   │   ├── db.py               # PostgreSQL (Supabase) / SQLite connection router
-│   │   └── models.py           # Campaign history schemas
-│   ├── services/               # AI generation & style synthesis services
-│   │   ├── loader.py           # Loads reference ad copy catalogs
-│   │   ├── generator.py        # Gemini LangChain pipeline
-│   │   └── compliance.py       # Policy verification rules
-│   ├── main.py                 # FastAPI endpoints & routes
-│   └── schemas.py              # API contract validation schemas
-├── frontend/
-│   └── app.py                  # Streamlit application layout, themes & styling
-├── reference_ads/              # Catalog of highly converting markdown reference ads
-├── reference_adsets/           # Meta target reference copies
-├── requirements.txt            # Python dependencies (FastAPI, Streamlit, psycopg2, etc.)
-├── Dockerfile.backend          # Docker configuration for FastAPI Backend
-├── Dockerfile.frontend         # Docker configuration for Streamlit Frontend
-├── docker-compose.yml          # Container orchestration service file
-├── .dockerignore               # Files ignored during Docker builds
-├── .gitignore                  # Files ignored by Git tracking
-└── .env.example                # Template for configuration environment variables
+├── [backend/]          # FastAPI app and AI workflows
+├── [app.py]            # Streamlit interface
+├── Dockerfile          # Container setup
+├── requirements.txt    # Python dependencies
+└── .env.example        # Environment variable template
 ```
 
 ---
 
-## ⚙️ Configuration Setup
 
-Create a `.env` file in the project root based on `.env.example`:
-
-```env
-# Database Connection String for Supabase PostgreSQL (IPv4 Connection Pooler URL)
-DATABASE_URL=postgresql://postgres.meqzbsdwmsaftjeapdek:[your-password]@aws-0-ap-south-1.pooler.supabase.com:6543/postgres?sslmode=require
-
-# Supabase API Settings
-SUPABASE_URL=https://meqzbsdwmsaftjeapdek.supabase.co
-SUPABASE_KEY=your-supabase-anon-key
-
-# Gemini API Configurations
-GEMINI_API_KEY=AIzaSy...
-GEMINI_MODEL=gemini-2.5-flash
-```
-
-*Note: Supabase direct database connection port (5432) is IPv6-only. When connecting from Docker or local networks lacking IPv6, you must use the **Connection Pooler** address (port **6543**).*
 
 ---
 
-## 🐳 Running with Docker (Recommended)
+### ⚠️ Note
+AI-generated copy should be reviewed by a person before it goes live. The policy check is a helper and does not guarantee approval from Meta.
 
-Make sure you have **Docker Desktop** installed and running on your local machine.
-
-1. **Build and start the application**:
-   ```bash
-   docker compose up --build
-   ```
-2. **Access the services**:
-   * Streamlit Dashboard (UI): [http://localhost:8501](http://localhost:8501)
-   * FastAPI Documentation (API): [http://localhost:8000/docs](http://localhost:8000/docs)
-3. **Shutdown background containers**:
-   ```bash
-   docker compose down
-   ```
-
----
-
-## 🐍 Local Installation (Without Docker)
-
-If you prefer to run the application outside of Docker:
-
-1. **Clone the repository and create virtual environment**:
-   ```bash
-   python -m venv venv
-   source venv/Scripts/activate     # Windows PowerShell
-   # source venv/bin/activate       # macOS / Linux
-   ```
-2. **Install dependencies**:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. **Start the backend server**:
-   ```bash
-   uvicorn backend.main:app --reload --host 0.0.0.0 --port 8000
-   ```
-4. **Start the frontend application** (in a separate terminal):
-   ```bash
-   streamlit run frontend/app.py
-   ```
-
----
-
-## 🚀 Production Deployment (VPS)
-
-To deploy the application to your **Hostinger VPS** (running Ubuntu):
-
-1. Connect to your VPS via SSH and install Docker.
-2. Clone the repository and create your production `.env` file.
-3. Start the application in detached mode:
-   ```bash
-   docker compose up -d
-   ```
-4. Configure Nginx as a reverse proxy to route traffic to the Streamlit frontend container on port `8501`.
+<div align="center">
+  <p>Built during my internship at Grimbell Business Solutions.</p>
+</div>
